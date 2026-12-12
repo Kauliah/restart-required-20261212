@@ -21,6 +21,8 @@ real update dialogs feel, just said out loud.
 
 import os
 
+OUTPUT_PATH = "/output/entry.txt"
+
 LINE = (
     "Restart required to install updates: nothing you use will change "
     "but the icon, and yes, we picked mid-presentation, 47 tabs "
@@ -34,8 +36,8 @@ def main() -> None:
     if "\n" in LINE or "\r" in LINE:
         raise ValueError("entry must be a single line")
 
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
         handle.write(LINE)
 
 
